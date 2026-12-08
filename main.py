@@ -11,20 +11,27 @@ The pitch:
 
 import os
 
-PITCH = (
-    "SockCoin ($SOCK): the only memecoin guaranteed to lose exactly one "
-    "of every pair, just like your laundry."
-)
+NAME = "SockCoin"
+TICKER = "$SOCK"
+SETUP = "the only memecoin guaranteed to lose exactly one of every pair"
+PUNCHLINE = "just like your laundry"
 
 OUTPUT_PATH = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
 
 
+def build_pitch() -> str:
+    """Compose the one-line pitch from its setup and punchline."""
+    return f"{NAME} ({TICKER}): {SETUP}, {PUNCHLINE}."
+
+
 def main() -> None:
-    text = PITCH
+    text = build_pitch()
     if not 1 <= len(text) <= 160:
         raise SystemExit(
             f"pitch is {len(text)} characters, outside the 1-160 gate"
         )
+    if "\n" in text or "\r" in text:
+        raise SystemExit("pitch must be a single line")
     if not text.strip():
         raise SystemExit("pitch is blank")
     directory = os.path.dirname(OUTPUT_PATH)
